@@ -220,7 +220,7 @@
       "track_widths": [
         0.0,
         0.1016,
-        0.245,
+        0.254,
         0.508
       ],
       "tuning_pattern_settings": {
@@ -535,7 +535,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,

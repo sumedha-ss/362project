@@ -2524,7 +2524,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:1N6263"
+		(symbol "Diode:SS34"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2547,7 +2547,7 @@
 					)
 				)
 			)
-			(property "Value" "1N6263"
+			(property "Value" "SS34"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2557,7 +2557,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(property "Footprint" "Diode_SMD:D_SMA"
 				(at 0 -4.445 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2568,7 +2568,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "www.st.com/resource/en/datasheet/1n6263.pdf"
+			(property "Datasheet" "https://www.vishay.com/docs/88751/ss32.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2579,7 +2579,7 @@
 					)
 				)
 			)
-			(property "Description" "60V 15mA Schottky diode, DO-35"
+			(property "Description" "40V 3A Schottky Diode, SMA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2601,7 +2601,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*DO?35*"
+			(property "ki_fp_filters" "D*SMA*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2612,7 +2612,7 @@
 					)
 				)
 			)
-			(symbol "1N6263_0_1"
+			(symbol "SS34_0_1"
 				(polyline
 					(pts
 						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
@@ -2650,7 +2650,7 @@
 					)
 				)
 			)
-			(symbol "1N6263_1_1"
+			(symbol "SS34_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -13516,6 +13516,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:SS34")
+		(at 71.12 25.4 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "734fdedc-66c7-4aaa-b0ee-57189ff177cc")
+		(property "Reference" "D1"
+			(at 71.4375 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS34"
+			(at 71.4375 21.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 71.12 20.955 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88751/ss32.pdf"
+			(at 71.12 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "40V 3A Schottky Diode, SMA"
+			(at 71.12 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "92a0177b-8943-40dc-9bf3-65c98e80a6cd")
+		)
+		(pin "1"
+			(uuid "1fc2167b-0a9a-4754-8f0b-53c98e7a1635")
+		)
+		(instances
+			(project "LetsGoGolfing PCB"
+				(path "/68e81420-29f8-4bbe-943a-736ffac5286f"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 57.15 46.99 0)
 		(unit 1)
@@ -18058,86 +18138,6 @@
 			(project "LetsGoGolfing PCB"
 				(path "/68e81420-29f8-4bbe-943a-736ffac5286f"
 					(reference "#PWR043")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:1N6263")
-		(at 71.12 25.4 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fcfb1970-d546-4011-aafa-dadfe4461c79")
-		(property "Reference" "D5"
-			(at 71.4375 19.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N6263"
-			(at 71.4375 21.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
-			(at 71.12 20.955 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "www.st.com/resource/en/datasheet/1n6263.pdf"
-			(at 71.12 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "60V 15mA Schottky diode, DO-35"
-			(at 71.12 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cbe0ad6e-95af-4e20-acb8-342d413fd9a3")
-		)
-		(pin "2"
-			(uuid "63f020cb-30d7-4075-9b7a-a0917efc429d")
-		)
-		(instances
-			(project "LetsGoGolfing PCB"
-				(path "/68e81420-29f8-4bbe-943a-736ffac5286f"
-					(reference "D5")
 					(unit 1)
 				)
 			)
