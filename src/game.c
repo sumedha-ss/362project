@@ -30,9 +30,8 @@ extern void lcd_fill_circle(int cx, int cy, int r, uint16_t color);
 extern void lcd_draw_line(int x0, int y0, int x1, int y1, uint16_t color);
 extern void lcd_draw_text(int x, int y, const char *s, uint16_t fg, uint16_t bg);
 
-/* Sound effects (PWM) */
-typedef enum { SND_PUTT, SND_BOUNCE, SND_WATER, SND_HOLE, SND_HOLE_IN_ONE } Sound;
-extern void sound_play(Sound s);
+/* Sound effects (PWM) - implemented in speaker.c */
+#include "speaker.h"
 
 /* EEPROM (I2C). Addresses are byte offsets within the EEPROM. */
 extern void eeprom_read(uint16_t addr, uint8_t *buf, uint16_t len);
@@ -376,6 +375,7 @@ static void roll_ball(void)
 
 void game_init(void)
 {
+    speaker_init();
     save_load();
     total_strokes = 0;
     aim_angle = 0;
