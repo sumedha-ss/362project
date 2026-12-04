@@ -15,6 +15,7 @@
  */
 
 #include "speaker.h"
+#include "pins.h"   //SPEAKER_PIN (GPIO16)
 
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -23,7 +24,6 @@
 #include "hardware/sync.h"
 
 //settings
-#define SPEAKER_PIN 10 //PWM5 Channel A
 #define PWM_TICK_HZ 1000000u
 #define SEQ_TICK_MS 5 //sequence resolution
 #define VOLUME_PCT 50 //duty cycle / volume
