@@ -1,10 +1,14 @@
+cmake_minimum_required
+
+
+
 add_executable(golf_game
     main.c
     game.c
-    Speaker.c
+    speaker.c
     lcd.c
     joystick.c
-    EEProm.c
+    eeprom.c
 )
 
 target_link_libraries(golf_game

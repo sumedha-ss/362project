@@ -8,7 +8,7 @@
 #include "speaker.h"
 
 extern void game_init(void);
-extern voif game_run(void);
+extern void game_run(void);
 
 void delay_ms(uint32_t ms)
 {
@@ -20,7 +20,7 @@ int main(void)
     stdio_init_all();
     lcd_init();
     joystick_init();
-    init_12c();
+    init_i2c();
 
     game_init();
 
