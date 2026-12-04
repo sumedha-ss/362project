@@ -69,7 +69,7 @@ void eeprom_write(uint16_t loc, const char *data, uint8_t len)
     busy_wait_ms(5);
 }
 
-void eeprom_read(uint16_t loc, char data[], uint_t len)
+void eeprom_read(uint16_t loc, char data[], uint8_t len)
 {
     if (len == 0u || data == NULL)
     {
@@ -125,7 +125,7 @@ void golf_load_save(golf_save_t *out)
 
 void golf_record_hole_score(uint8_t hole_num, uint8_t strokes, bool round_done)
 {
-    if (hole_num >= GOLF_MAX_HOLES || stroke == 0u)
+    if (hole_num >= GOLF_MAX_HOLES || strokes == 0u)
     {
         return;
     }

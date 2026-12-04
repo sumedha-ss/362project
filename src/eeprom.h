@@ -7,7 +7,7 @@
 // SDA GPIO28
 #define EEPROM_I2C_SDA 28
 // SCL GPIO29
-#define EEPROM_I2C_SCl 29
+#define EEPROM_I2C_SCL 29
 
 // EEPROM Characteristics
 #define EEPROM_ADDR 0x50u // A2-0 = 0 -> 7 bit address
