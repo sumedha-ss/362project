@@ -13,6 +13,7 @@ static i2c_inst_t *get_eeprom_i2c_inst(void)
     return EEPROM_I2C;
 }
 
+/* I2C setup: I2C0, 400 kHz, GPIO28 SDA and GPIO29 SCL, pull-ups for open-drain bus. EEPROM address is 0x50 (7-bit). */
 void init_i2c(void)
 {
     i2c_inst_t *i2c = get_eeprom_i2c_inst();
@@ -31,6 +32,7 @@ void init_i2c(void)
 
 // Wait for the internal write cycle to finish: the chip NAKs its address
 // until it is done (ACK polling, datasheet section 7.0). Max ~5 ms.
+/* I2C ACK polling: EEPROM may NACK during its internal write cycle; retry with bounded timeout. */
 static void eeprom_wait_ready(i2c_inst_t *i2c)
 {
     uint8_t dummy;
@@ -44,6 +46,7 @@ static void eeprom_wait_ready(i2c_inst_t *i2c)
     }
 }
 
+/* I2C write: enforce 32-byte page boundary; send two-byte memory address followed by payload in one transaction. */
 bool eeprom_write(uint16_t loc, const char *data, uint8_t len)
 {
     if (len == 0u || data == NULL)
@@ -82,6 +85,7 @@ bool eeprom_write(uint16_t loc, const char *data, uint8_t len)
     return true;
 }
 
+/* I2C random read: send memory address without STOP, then repeated START and read payload; timeouts avoid hanging. */
 bool eeprom_read(uint16_t loc, char data[], uint8_t len)
 {
     if (len == 0u || data == NULL)
@@ -114,6 +118,7 @@ bool eeprom_read(uint16_t loc, char data[], uint8_t len)
     return true;
 }
 
+/* EEPROM application: reset score data and store GF validity marker. */
 void golf_clear_save(golf_save_t *out)
 {
     golf_save_t blank;
@@ -127,6 +132,7 @@ void golf_clear_save(golf_save_t *out)
     }
 }
 
+/* EEPROM application: load saved statistics; invalid marker means initialize blank RAM data. */
 void golf_load_save(golf_save_t *out)
 {
     if (out == NULL)
@@ -147,6 +153,7 @@ void golf_load_save(golf_save_t *out)
     }
 }
 
+/* EEPROM application: serialize score structure into one 32-byte page at address zero. */
 void golf_store_save(const golf_save_t *save)
 {
     if (save == NULL)
@@ -159,6 +166,7 @@ void golf_store_save(const golf_save_t *save)
     eeprom_write(GOLF_SAVE_ADDR, raw, EEPROM_PAGE_SIZE);
 }
 
+/* Optional score helper; game.c also updates its RAM save and calls golf_store_save directly. */
 void golf_record_hole_score(uint8_t hole_num, uint8_t strokes, bool round_done)
 {
     if (hole_num >= GOLF_MAX_HOLES || strokes == 0u)

@@ -16,6 +16,7 @@ static bool stable, candidate;
 static uint32_t changed;
 
 // Average 8 conversions (first one after switching channel is thrown away)
+/* ADC acquisition: select channel, discard first conversion after switching, average eight 12-bit samples to reduce noise. */
 static uint16_t raw(unsigned ch)
 {
     adc_select_input(ch);
@@ -26,6 +27,7 @@ static uint16_t raw(unsigned ch)
 }
 
 // Leave the stick centered during startup: its resting position becomes 2048
+/* ADC calibration: average 64 readings per axis with stick centered; reject implausible center values. */
 void joystick_calibrate(void)
 {
     uint32_t x = 0, y = 0;
@@ -36,6 +38,7 @@ void joystick_calibrate(void)
     if (center_y < 512 || center_y > 3583) center_y = 2048;
 }
 
+/* ADC setup: RP2350B GPIO40=ADC0 and GPIO41=ADC1. adc_gpio_init configures analog inputs. GPIO38 is a separate digital active-low button with pull-up. */
 void joystick_init(void)
 {
     adc_init();
@@ -52,6 +55,7 @@ void joystick_init(void)
 }
 
 // Map a raw reading so the calibrated center is exactly 2048 and the ends are 0 / 4095
+/* ADC scaling: piecewise linear mapping preserves endpoints 0/4095 and maps measured center to 2048. */
 static uint16_t normalize(int v, int center)
 {
     int n = v >= center ? 2048 + (v - center) * 2047 / (4095 - center)
@@ -65,6 +69,7 @@ uint16_t adc_read_x(void) { return normalize(raw(X_CH), center_x); }
 uint16_t adc_read_y(void) { return normalize(raw(Y_CH), center_y); }
 
 // The game applies its own radial dead zone.
+/* GPIO and time: active-low switch is accepted only after candidate state stays unchanged for 20 ms. */
 bool button_down(void)
 {
     bool now = !gpio_get(JOY_PIN_BUTTON);

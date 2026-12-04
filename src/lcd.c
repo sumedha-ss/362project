@@ -12,6 +12,7 @@
 #define W LCD_W
 #define H LCD_H
 
+/* SPI: CS low selects the LCD; DC low means command, DC high means data. Blocking SPI sends bytes before returning. */
 static void command(uint8_t cmd, const uint8_t *data, size_t n)
 {
     gpio_put(LCD_PIN_CS, 0);
@@ -23,6 +24,7 @@ static void command(uint8_t cmd, const uint8_t *data, size_t n)
 
 #define CMD(c, ...) do { static const uint8_t d_[] = { __VA_ARGS__ }; command((c), d_, sizeof d_); } while (0)
 
+/* SPI setup: SPI1, requested 24 MHz, 8-bit frames, mode 0 (CPOL=0, CPHA=0), MSB first. GPIO10/11/12 are SCK/TX/RX; CS/DC/reset are software GPIO outputs. */
 void lcd_init(void)
 {
     spi_init(LCD_SPI, LCD_SPI_HZ);
@@ -43,6 +45,7 @@ void lcd_init(void)
     gpio_put(LCD_PIN_RST, 1); sleep_ms(120);
     command(0x01, NULL, 0); sleep_ms(150);
 
+    /* LCD controller configuration: power, orientation and RGB565 format; sleep-out and display-on complete initialization. */
     command(0x28, NULL, 0);                    // display off
     CMD(0xCF, 0x00, 0xC1, 0x30);               // power control B
     CMD(0xED, 0x64, 0x03, 0x12, 0x81);         // power on sequence
@@ -65,6 +68,7 @@ void lcd_init(void)
 }
 
 // Set the drawing window and leave CS low / DC high, ready for pixel data
+/* SPI addressing: 0x2A selects columns, 0x2B selects rows, 0x2C starts writing pixels. */
 static void window(int x, int y, int w, int h)
 {
     int x1 = x + w - 1, y1 = y + h - 1;
@@ -79,6 +83,7 @@ static void window(int x, int y, int w, int h)
     gpio_put(LCD_PIN_DC, 1);
 }
 
+/* SPI pixel transfer: clip to screen, pack each RGB565 color as two bytes (high byte first), send repeated blocks. */
 void lcd_fill_rect(int x, int y, int w, int h, uint16_t color)
 {
     if (w <= 0 || h <= 0 || x >= W || y >= H) return;
@@ -100,6 +105,7 @@ void lcd_fill_rect(int x, int y, int w, int h, uint16_t color)
     gpio_put(LCD_PIN_CS, 1);
 }
 
+/* Graphics abstraction: horizontal spans reuse the SPI rectangle primitive. */
 void lcd_fill_circle(int cx, int cy, int r, uint16_t color)
 {
     if (r < 0) return;
@@ -111,6 +117,7 @@ void lcd_fill_circle(int cx, int cy, int r, uint16_t color)
 }
 
 // Bresenham line
+/* Bresenham algorithm chooses pixels; each pixel is written through the SPI rectangle primitive. */
 void lcd_draw_line(int x0, int y0, int x1, int y1, uint16_t color)
 {
     int dx = abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
@@ -157,6 +164,7 @@ static uint8_t glyph(char c, int r)
     }
 }
 
+/* Font row masks become foreground/background RGB565 pixels sent over SPI. */
 void lcd_draw_text_scaled(int x, int y, const char *s, uint16_t fg, uint16_t bg, int scale)
 {
     if (scale < 1) scale = 1;

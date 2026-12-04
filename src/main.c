@@ -21,6 +21,7 @@ int main(void)
 {
     stdio_init_all();
 
+    /* PERIPHERAL STARTUP: SPI LCD, ADC joystick/GPIO button, PWM speaker/timer, then I2C EEPROM. */
     lcd_init();        // SPI
     joystick_init();   // ADC + button (leave the stick centered while it calibrates)
     speaker_init();    // PWM
@@ -30,6 +31,7 @@ int main(void)
 
     game_init();
 
+    /* TIMER: absolute deadlines pace game ticks at nominal 16 ms; slow frames are not replayed. */
     absolute_time_t next = get_absolute_time();
     for (;;) {
         game_tick();

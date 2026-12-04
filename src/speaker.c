@@ -89,6 +89,7 @@ static volatile int32_t ms_left;
 //PWM helpers
 
 //output a square wave at freq_hz, or silence if freq_hz == 0.
+/* PWM: frequency = 1 MHz / (wrap + 1); compare level sets 50% duty. A zero-frequency note sets compare to zero for silence. */
 static void set_tone(uint16_t freq_hz)
 {
     if (freq_hz == 0) {
@@ -105,6 +106,7 @@ static void set_tone(uint16_t freq_hz)
 }
 
 //begin the note at note_idx.
+/* Load the next note frequency into PWM and its duration into the timer countdown. */
 static void start_note(void)
 {
     const Note *n = &current->notes[note_idx];
@@ -113,6 +115,7 @@ static void start_note(void)
 }
 
 //runs every SEQ_TICK_MS: counts down the current note and moves to the next.
+/* TIMER: repeating callback every 5 ms decrements remaining duration, advances notes, and silences PWM at sequence end. */
 static bool sequencer_cb(struct repeating_timer *t)
 {
     (void)t;
@@ -132,6 +135,7 @@ static bool sequencer_cb(struct repeating_timer *t)
 }
 
 //public interface
+/* PWM setup: actual pin comes from pins.h (GPIO16), not the older GPIO10 comment above. Determine slice/channel from GPIO; divide system clock to 1 MHz and enable PWM. */
 void speaker_init(void)
 {
     gpio_set_function(SPEAKER_PIN, GPIO_FUNC_PWM);
@@ -145,9 +149,11 @@ void speaker_init(void)
     pwm_set_enabled(slice, true);
 
     current = NULL;
+    /* TIMER setup: schedule the background note sequencer; game loop does not wait for notes. */
     add_repeating_timer_ms(SEQ_TICK_MS, sequencer_cb, NULL, &seq_timer);
 }
 
+/* PWM event interface: replace current sequence and start first note immediately. Interrupt masking protects shared state from timer callback. */
 void sound_play(Sound s)
 {
     if ((unsigned)s >= SND_COUNT) return;
@@ -159,6 +165,7 @@ void sound_play(Sound s)
     restore_interrupts(irq_state);
 }
 
+/* Stop sequence and set PWM duty to zero while protecting shared state. */
 void speaker_stop(void)
 {
     uint32_t irq_state = save_and_disable_interrupts();

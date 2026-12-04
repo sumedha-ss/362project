@@ -262,6 +262,7 @@ static void redraw_area(int x, int y, int w, int h)
     restore_objects(x, y, w, h);
 }
 
+/* SPI application: render course and obstacles using LCD drawing functions. */
 static void draw_course(void)
 {
     const Level *L = &levels[level_idx];
@@ -289,6 +290,7 @@ static void draw_power_bar(int px)
     drawn_bar = px;
 }
 
+/* SPI application: render power meter, strokes, par and saved scores. */
 static void draw_hud(void)
 {
     char s[40];
@@ -344,6 +346,7 @@ static float clip_len(float x, float y, float a, float len)
     return len < 0 ? 0 : len;
 }
 
+/* SPI: redraw only changed ball/aim/HUD regions to reduce display traffic. */
 static void render(void)
 {
     int nbx = (int)ROUND(bx), nby = (int)ROUND(by);
@@ -463,6 +466,7 @@ static void start_round(void)
 }
 
 /* Joystick -> aim angle + power. Called every tick while aiming. */
+/* ADC application: center readings, smooth them, compute magnitude for power and atan2 for direction; dead zone ignores small movements. */
 static void read_stick(void)
 {
     float jx = (float)((int)adc_read_x() - ADC_CENTER);
@@ -504,6 +508,7 @@ static void latch_shot(void)
     }
 }
 
+/* PWM application: play putt sound when locked shot is released. */
 static void launch(void)
 {
     float speed = shot_power * MAX_SPEED;
@@ -530,6 +535,7 @@ static const char *score_name(int diff)
     }
 }
 
+/* I2C application: persist improved hole score; PWM application: play completion or penalty sound. */
 static void finish_hole(bool sunk)
 {
     char l1[32], l2[32];
@@ -569,6 +575,7 @@ static void finish_hole(bool sunk)
     state = ST_HOLE_DONE;
 }
 
+/* I2C application: persist games played, last round and best round; PWM fanfare for a record. */
 static void finish_round(void)
 {
     char l1[32], l2[32], l3[32];
@@ -593,6 +600,7 @@ static void finish_round(void)
     state = ST_ROUND_OVER;
 }
 
+/* PWM application: wall collisions above speed threshold and water hazards trigger sound effects. */
 static void roll_ball(void)
 {
     const Level *L = &levels[level_idx];
@@ -650,6 +658,7 @@ static void roll_ball(void)
 
 /* ============================= PUBLIC INTERFACE ============================= */
 
+/* I2C loads saved scores at startup; GPIO reads initial button state; SPI draws title. */
 void game_init(void)
 {
     golf_load_save(&save);
@@ -660,6 +669,7 @@ void game_init(void)
     enter_title();
 }
 
+/* GPIO button edges drive state transitions; ADC updates aim, PWM plays events, I2C saves scores, SPI renders changes. */
 void game_tick(void)
 {
     bool down     = button_down();
